@@ -1,0 +1,18 @@
+{
+  "name": "gsheets2anki",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "test",
+    "lint:check": "prettier --check .",
+    "lint:fix": "prettier --write ."
+  },
+  "author": "",
+  "license": "MIT",
+  "description": "",
+  "dependencies": {
+    "google-auth-library": "^10.5.0",
+    "googleapis": "^167.0.0",
+    "nunjucks": "^3.2.4"
+  }
+}
