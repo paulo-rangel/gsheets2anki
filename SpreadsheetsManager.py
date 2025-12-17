@@ -3,6 +3,7 @@ import os
 import json
 from dotenv import load_dotenv
 from google.oauth2.service_account import Credentials
+
 load_dotenv()
 
 scopes = json.loads(os.getenv("SCOPES"))
@@ -23,33 +24,50 @@ credentials = Credentials.from_service_account_file(
 gc = gspread.authorize(credentials)
 sh = gc.open_by_key(spreadsheet_id)
 
+
 def GetCardsInputs():
-    content_rows = sh.worksheet("Input").get_all_values()[1:]
-    return [{"rowIndex":index, "composingUnit":row[0], "configPreset":row[1]} for index, row in enumerate(content_rows, 2)]
-    
-     
+    units_by_group = {}
+    content_rows = filter(
+        lambda row: row[2] != '',
+        sh.worksheet("Input").get_all_values()[1:]
+    )
+
+    for index, row in enumerate(content_rows):
+        units_by_group.setdefault(row[2], []).append({
+            "rowIndex": index,
+            "composingUnit": row[0],
+            "tags": row[1].split(', ')
+        })
+    return units_by_group
 
 
 def GetConfigPresets():
-
-    
     def RowToConfigDict(row):
         return {
-            "deckDestination":row[1],
-            "noteType":row[2],
-            "prompt":row[3],
-            "ComposingUnitsPerBatch":row[4],
-            "geminiModel":row[5],
+            "deckDestination": row[1],
+            "noteType": row[2],
+            "defaultTags": row[3].split(', '),
+            "prompt": row[4],
+            "ComposingUnitsPerBatch": row[5],
+            "geminiModel": row[6],
         }
-    
+
     content_rows = sh.worksheet("Config").get_all_values()[1:]
-    
-    return {row[0]:RowToConfigDict(row) for row in content_rows}
+    return {
+        row[0]: RowToConfigDict(row)
+        for row in content_rows
+        if '' not in [row[1], row[2], row[4], row[5], row[6]]
+    }
+
+
+
+
 
     
-
     
-print(GetCardsInputs())
+    
+
+
 
 
 
