@@ -1,0 +1,35 @@
+[tool.ruff]
+
+select = [
+    "E",  
+    "W",  
+    "F",  
+    "I",  
+    "B",  
+    "C4", 
+    "UP", 
+]
+
+ignore = [
+    "E501",  
+    "F841",  
+]
+
+line-length = 88
+
+target-version = "py311"
+
+exclude = [
+    ".git",
+    ".venv",
+    "__pycache__",
+    "cards",
+    ".env",
+    ".editorconfig",
+    ".gitignore"
+    "creds.json"
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-width = 4
